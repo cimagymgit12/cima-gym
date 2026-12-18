@@ -233,7 +233,7 @@ let supCat='todas',supQ='',insOk=false;
 const SUPCATS=['Proteína','Creatina','Pre-entreno','Aminoácidos','Quemadores','Ganadores de peso','Vitaminas','Barras y snacks','Bebidas','Accesorios'];
 let q='',filtro='todos',accQ='',accSel=null,posQ='',posCliQ='',cart=[],cartCli=null,descuento='',recibido='',metodo='efectivo',per='hoy',cDesde='',cHasta='',invQ='';
 
-const LK='cima-gym-demo-v2';
+const LK='cima-gym-demo-v3';
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LK)||'null');if(d){for(const k of COLS)if(k!=='config'&&Array.isArray(d[k]))S[k]=d[k];if(d.config)S.config={...S.config,...d.config}}}catch(e){}}
 function saveLocal(){try{const o={};for(const k of COLS)o[k]=S[k];localStorage.setItem(LK,JSON.stringify(o))}catch(e){}}
 
@@ -575,7 +575,7 @@ function cobrar(){
 function cancelar(id){const v=find('ventas',id);if(!v)return;const go2=()=>{for(const i of v.items){if(i.hasta&&v.clienteId){const c=find('clientes',v.clienteId);if(c&&c.vence===i.hasta)put('clientes',{...c,vence:i.prevVence||'',planNombre:i.prevPlan||c.planNombre},1)}if(i.tipo==='producto'){const p=find('productos',i.refId);if(p)put('productos',{...p,stock:(+p.stock||0)+i.cant},1)}
  if(i.tipo==='scoop'){const p=find('productos',i.refId);if(p){let r=(+p.scoopsRest||0)+i.cant,st=+p.stock||0;const po=+p.porciones||0;let o=+i.opened||0;while(o>0&&po&&r>=po){r-=po;st++;o--}put('productos',{...p,stock:st,scoopsRest:r},1)}}}put('ventas',{...v,cancelada:true,canceladaTs:Date.now()});closeM();toast('Venta '+v.folio+' cancelada')};
  if(!admin)return askPin(()=>cancelar(id));ask('Se cancelará el folio '+esc(v.folio)+' por '+money(v.total)+'. Se regresa el stock y, si fue membresía, el vencimiento anterior del socio.',go2,'Cancelar venta')}
-function seed(){if(S.planes.length)return;[['Visita',60,1,0,2],['Semana',200,7,0,3],['Mensualidad',500,0,1,4],['Trimestre',1350,0,3,5],['Anual',4800,0,12,6]].forEach(([n,p,d,m,o])=>put('planes',{id:uid(),nombre:n,precio:p,dias:d,meses:m,orden:o},1));render();toast('Planes cargados. Ajusta los precios en Ajustes.')}
+function seed(){if(S.planes.length)return;[['Visita',50,1,0,1],['Semana',180,7,0,2],['Mensualidad estudiante',450,0,1,3],['Mensualidad',500,0,1,4]].forEach(([n,p,d,m,o])=>put('planes',{id:uid(),nombre:n,precio:p,dias:d,meses:m,orden:o},1));render();toast('Planes cargados. Ajusta los precios en Ajustes.')}
 
 const ACT={
  tab:d=>go(d.t),close:()=>closeM(),yes:()=>{const f=mSubmit;f&&f()},
@@ -630,11 +630,10 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(rnd() * a.length)];
   const planes = [
-    { id: 'p2', nombre: 'Visita', precio: 60, dias: 1, meses: 0, orden: 2 },
-    { id: 'p3', nombre: 'Semana', precio: 200, dias: 7, meses: 0, orden: 3 },
-    { id: 'p4', nombre: 'Mensualidad', precio: 500, dias: 0, meses: 1, orden: 4 },
-    { id: 'p5', nombre: 'Trimestre', precio: 1350, dias: 0, meses: 3, orden: 5 },
-    { id: 'p6', nombre: 'Anual', precio: 4800, dias: 0, meses: 12, orden: 6 }];
+    { id: 'p2', nombre: 'Visita', precio: 50, dias: 1, meses: 0, orden: 1 },
+    { id: 'p3', nombre: 'Semana', precio: 180, dias: 7, meses: 0, orden: 2 },
+    { id: 'p7', nombre: 'Mensualidad estudiante', precio: 450, dias: 0, meses: 1, orden: 3 },
+    { id: 'p4', nombre: 'Mensualidad', precio: 500, dias: 0, meses: 1, orden: 4 }];
   const productos = [
     { id: 'r1', nombre: 'Agua natural 1 L', categoria: 'Bebidas', precio: 20, costo: 9, stock: 34, minimo: 10 },
     { id: 'r2', nombre: 'Bebida isotónica', categoria: 'Bebidas', precio: 35, costo: 18, stock: 6, minimo: 8 },
@@ -652,7 +651,7 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
     id: 'c' + (i + 1), numero: i + 1, nombre: n, telefono: '668' + String(1000000 + Math.floor(rnd() * 8999999)),
     email: '', nacimiento: i === 4 ? '1996' + ds(T).slice(4) : '199' + (i % 9) + '-0' + (1 + i % 9) + '-1' + (i % 9),
     emergencia: '', notas: i === 3 ? 'Lesión de rodilla: evitar sentadilla profunda' : '', alta: add(-200 + i * 6),
-    vence: offs[i] === null ? '' : add(offs[i]), planId: offs[i] === null ? '' : (i % 5 === 0 ? 'p5' : 'p4'), planNombre: offs[i] === null ? '' : (i % 5 === 0 ? 'Trimestre' : 'Mensualidad')
+    vence: offs[i] === null ? '' : add(offs[i]), planId: offs[i] === null ? '' : (i % 5 === 0 ? 'p7' : 'p4'), planNombre: offs[i] === null ? '' : (i % 5 === 0 ? 'Mensualidad estudiante' : 'Mensualidad')
   }));
   const ventas = []; let folio = 1; const metodos = ['efectivo', 'efectivo', 'tarjeta', 'transferencia'];
   for (let d = -40; d <= 0; d++) {
@@ -660,8 +659,8 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
     for (let k = 0; k < n; k++) {
       const c = pick(clientes), r = rnd(); let items;
       if (r < 0.45) items = [{ tipo: 'plan', refId: 'p4', nombre: 'Mensualidad', precio: 500, cant: 1 }];
-      else if (r < 0.55) items = [{ tipo: 'plan', refId: 'p5', nombre: 'Trimestre', precio: 1350, cant: 1 }];
-      else if (r < 0.65) items = [{ tipo: 'plan', refId: 'p2', nombre: 'Visita', precio: 60, cant: 1 }];
+      else if (r < 0.55) items = [{ tipo: 'plan', refId: 'p7', nombre: 'Mensualidad estudiante', precio: 450, cant: 1 }];
+      else if (r < 0.65) items = [{ tipo: 'plan', refId: 'p2', nombre: 'Visita', precio: 50, cant: 1 }];
       else if (r < 0.85) { const s = pick(productos.filter(p => p.sup)); items = [s.precioScoop && rnd() < .6 ? { tipo: 'scoop', refId: s.id, nombre: 'Scoop ' + s.marca + ' ' + s.nombre, precio: s.precioScoop, cant: 1 + Math.floor(rnd() * 2), sup: true } : { tipo: 'producto', refId: s.id, nombre: s.marca + ' ' + s.nombre, precio: s.precio, cant: 1, sup: true }]; }
       else { const p = pick(productos.filter(p => !p.sup)); items = [{ tipo: 'producto', refId: p.id, nombre: p.nombre, precio: p.precio, cant: 1 + Math.floor(rnd() * 2) }]; }
       const total = items.reduce((s, i) => s + i.precio * i.cant, 0);
@@ -682,7 +681,7 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
     }
   }
   const config = { id: 'main', pin: '1234', nombre: 'CIMA Training', msg: 'Hola {nombre}, te saludamos de CIMA Training. Tu membresía vence el {fecha}. ¡Te esperamos para renovar!' };
-  localStorage.setItem('cima-gym-demo-v2', JSON.stringify({ clientes, ventas, asistencias, productos, planes, config }));
+  localStorage.setItem('cima-gym-demo-v3', JSON.stringify({ clientes, ventas, asistencias, productos, planes, config }));
 })();
 }}catch(e){}}
 async function connect(){seedDemo();mode='local';loadLocal();render();return;
