@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CIMA Training · Demo</title>
-<meta name="claude:search" content="Versión de demostración con datos de ejemplo de un sistema de punto de venta y administración para un gimnasio: socios, membresías con fecha de vencimiento, control de acceso, venta de productos con inventario y reportes de ingresos. Se registran socios, se cobran mensualidades, se pasa lista de entradas y se revisa el corte de caja. Estilo oscuro con acentos morados neón, parecido a un software de gestión de gym o caja registradora.">
+<meta name="claude:search" content="Versión de demostración con datos de ejemplo de un sistema de punto de venta y administración para un gimnasio: socios, membresías con fecha de vencimiento, control de acceso, venta de productos con inventario y reportes de ingresos. Se registran socios, se cobran mensualidades, se pasa lista de entradas y se revisa el corte de caja. Diseño corporativo en blanco y negro con barra lateral oscura, parecido a un software de gestión de gym o caja registradora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un gym de entrenamiento rudo pero ordenado; recepción rápida, números claros.
-   IDEA: el tablero de un mostrador de gym: credencial de socio, semáforo de acceso, ticket de caja.
-   PICTURE: el logo de CIMA como banda de bienvenida; la credencial verde/roja en Acceso.
-   COLOUR and TYPE: negro profundo, morado neón de la marca, plata del logotipo; Russo One + Barlow.
-   LAYOUT: barra lateral con logo; en teléfono, barra inferior. Tarjetas en rejilla que se apilan. */
-:root{color-scheme:dark;--bg:#09070e;--pan:#14101d;--pan2:#1c1628;--line:#2c2340;--ink:#efeaf7;--mut:#a79cbc;--pur:#a54bff;--pur2:#c78bff;--glow:0 0 0 1px #a54bff55,0 0 24px -6px #a54bffaa;--ok:#35d58a;--warn:#ffb238;--bad:#ff4f6d;--r:14px}
+/* VOICE: software administrativo corporativo: formal, tranquilo, sin adornos.
+   IDEA: un sistema de gestión empresarial: hoja blanca, tipografía limpia, barra lateral negra.
+   PICTURE: la credencial de acceso y el ticket de caja son las piezas protagonistas.
+   COLOUR and TYPE: blanco y negro; verde, ámbar y rojo solo para estados. Inter.
+   LAYOUT: barra lateral negra fija; contenido en tarjetas blancas con bordes finos. */
+:root{color-scheme:light;--bg:#f5f5f6;--pan:#ffffff;--pan2:#f4f4f5;--line:#e4e4e7;--ink:#111113;--mut:#6b6b74;--pur:#111113;--pur2:#111113;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--r:8px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Russo One',Barlow,sans-serif;font-weight:400;margin:0;line-height:1.1}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:inherit;font-weight:600;margin:0;line-height:1.25;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,175 +24,184 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:linear-gradient(#120d1b,#09070e);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px;gap:6px}
-.side .logo{border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:var(--glow)}
-.side .logo img{display:block;width:100%;height:auto}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:11px 12px;border-radius:10px;color:var(--mut);font-weight:600;cursor:pointer;text-align:left;min-height:44px}
-.nav button svg{width:20px;height:20px;flex:none}
-.nav button:hover{background:var(--pan2);color:var(--ink)}
-.nav button.on{background:#a54bff22;color:#fff;box-shadow:inset 3px 0 0 var(--pur)}
-.nav .lk{margin-left:auto;opacity:.6;width:14px!important;height:14px!important}
-.sfoot{margin-top:auto;font-size:13px;color:var(--mut);display:grid;gap:8px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--warn)}
-.dot.ok{background:var(--ok)}
-.main{padding:22px clamp(14px,3vw,36px) 90px}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.top h1{font-size:clamp(26px,3.4vw,38px);background:linear-gradient(180deg,#fff,#cfc7dc 55%,#8d84a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#0f0f11;color:#e7e7ea;display:flex;flex-direction:column;padding:18px 12px;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;margin-bottom:8px;border-bottom:1px solid #ffffff17}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:6px}
+.brand b{display:block;font-weight:600;font-size:15px;color:#fff;line-height:1.2}
+.brand span{font-size:12px;color:#8b8b94}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:9px 12px;border-radius:6px;color:#a1a1aa;font-weight:500;cursor:pointer;text-align:left;min-height:40px}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:#ffffff0f;color:#fff}
+.nav button.on{background:#ffffff;color:#0f0f11}
+.nav .lk{margin-left:auto;opacity:.5;width:13px!important;height:13px!important}
+.sfoot{margin-top:auto;font-size:12px;color:#8b8b94;display:grid;gap:8px;padding:12px 4px 0;border-top:1px solid #ffffff17}
+.sfoot .btn{background:transparent;border-color:#ffffff26;color:#e7e7ea}
+.sfoot .btn:hover{background:#ffffff12;border-color:#ffffff40}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--warn)}
+.dot.ok{background:#22c55e}
+.main{padding:28px clamp(16px,3vw,40px) 90px;max-width:1440px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top h1{font-size:clamp(22px,2.4vw,26px)}
 .top p{margin:4px 0 0;color:var(--mut)}
 .mtop{display:none}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
- .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:20;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--line);background:#0d0a14f2;backdrop-filter:blur(8px)}
- .side .logo,.sfoot{display:none}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:20;flex-direction:row;padding:6px}
+ .side .brand,.sfoot{display:none}
  .nav{flex-direction:row;overflow-x:auto;width:100%;gap:2px}
- .nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;flex:1 0 auto;justify-content:center}
- .nav button.on{box-shadow:inset 0 -3px 0 var(--pur)}
+ .nav button{flex-direction:column;gap:3px;font-size:11px;padding:6px 10px;flex:1 0 auto;justify-content:center}
  .nav .lk{display:none}
- .mtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0d0a14}
- .mtop img{height:40px;border-radius:8px}
- .mtop span{font-size:13px;color:var(--mut);margin-left:auto}
+ .mtop{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0f0f11;color:#fff}
+ .mtop img{height:32px;width:32px;object-fit:cover;border-radius:6px}
+ .mtop b{font-weight:600;font-size:15px}
+ .mtop span{font-size:12px;color:#a1a1aa;margin-left:auto}
  .main{padding-bottom:110px}
 }
 </style>
 <div class="app">
 <aside class="side">
- <div class="logo"><img src="logo-sq.jpg" alt="CIMA Training"></div>
+ <div class="brand"><img src="logo-sq.jpg" alt=""><div><b>CIMA Training</b><span>Sistema de gestión</span></div></div>
  <nav class="nav" id="nav"></nav>
  <div class="sfoot"><div id="sync"><span class="dot"></span>Conectando…</div><button class="btn ghost sm" data-act="lock" id="lockBtn">Modo administrador</button></div>
 </aside>
 <div>
 <div class="mtop"><img src="logo-sq.jpg" alt="CIMA Training"><b>CIMA Training</b><span id="syncM">Conectando…</span></div>
 <style>
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--pan2);border-radius:11px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:#4a3a68}a.btn{text-decoration:none}
-.btn.pri{background:linear-gradient(180deg,#b463ff,#8a2fe8);border-color:#c78bff;color:#fff;box-shadow:0 6px 22px -8px #a54bff}
-.btn.pri:hover{filter:brightness(1.08)}
-.btn.ok{background:#1a3b2c;border-color:#2f7a55;color:#b9ffd9}
-.btn.danger{background:#3a1520;border-color:#7a2c3e;color:#ffc0cc}
-.btn.ghost{background:none}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
-.btn.big{min-height:56px;font-size:18px;width:100%}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--pur2);outline-offset:2px}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.card h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
-.card h2 small{font-family:Barlow;font-size:13px;color:var(--mut);font-weight:500}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
-.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(#a54bff40,transparent 70%)}
-.kpi b{display:block;font-family:'Russo One',system-ui,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin-top:4px}
-.kpi span{color:var(--mut);font-size:14px}
-.kpi i{font-style:normal;font-size:13px;color:var(--pur2)}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
-.f{display:grid;gap:5px}
-.f label{font-size:14px;color:var(--mut);font-weight:600}
-.in{width:100%;background:#0e0b15;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
-.in:focus{border-color:var(--pur);outline:none;box-shadow:0 0 0 3px #a54bff33}
-.in.xl{font-size:22px;min-height:62px;padding:12px 18px;border-radius:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 16px;min-height:42px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;color:var(--ink)}
+.btn:hover{border-color:#c9c9cf;background:#fafafa}a.btn{text-decoration:none}
+.btn.pri{background:#111113;border-color:#111113;color:#fff}
+.btn.pri:hover{background:#2a2a2e}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ok:hover{background:#166534}
+.btn.danger{background:#fff;border-color:#fecaca;color:var(--bad)}
+.btn.danger:hover{background:#fef2f2}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.btn.big{min-height:50px;font-size:15px;font-weight:600;width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid #111113;outline-offset:2px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h2{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.card h2 small{font-size:12px;color:var(--mut);font-weight:500;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.kpi b{display:block;font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(22px,2.2vw,27px);line-height:1.2;margin-top:6px;letter-spacing:-.02em}
+.kpi span{color:var(--mut);font-size:13px;font-weight:500}
+.kpi i{font-style:normal;font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;color:#3f3f46;font-weight:500}
+.in{width:100%;background:#fff;border:1px solid #d4d4d8;border-radius:6px;padding:9px 12px;min-height:42px;font-size:16px}
+.in:focus{border-color:#111113;outline:none;box-shadow:0 0 0 3px #11111314}
+.in.xl{font-size:19px;min-height:56px;padding:12px 16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;color:var(--mut);font-weight:600}
-.chip.on{background:#a54bff26;border-color:var(--pur);color:#fff}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-.pill.act{background:#35d58a1f;color:var(--ok)}.pill.pronto{background:#ffb2381f;color:var(--warn)}.pill.venc{background:#ff4f6d1f;color:var(--bad)}.pill.sin{background:#ffffff12;color:var(--mut)}.pill.canc{background:#ff4f6d1f;color:var(--bad)}
-.list{display:grid;gap:2px}
-.li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 6px;border-bottom:1px solid #ffffff0d}
+.chips{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--pan2);border:1px solid var(--line);border-radius:7px;padding:3px}
+.chip{border:0;background:none;border-radius:5px;padding:6px 14px;min-height:34px;cursor:pointer;color:var(--mut);font-weight:500;font-size:13px}
+.chip:hover{color:var(--ink)}
+.chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0000001f,0 0 0 1px var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.act{color:#166534;background:#dcfce7}.pill.pronto{color:#92400e;background:#fef3c7}.pill.venc,.pill.canc{color:#991b1b;background:#fee2e2}.pill.sin{color:#52525b;background:#f4f4f5}
+.list{display:grid}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 2px;border-bottom:1px solid var(--line)}
 .li:last-child{border-bottom:0}
-.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:'Russo One',system-ui,sans-serif;background:linear-gradient(135deg,#3a1f5e,#1b1328);color:var(--pur2);flex:none;font-size:15px}
-.li .tx{flex:1 1 150px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
-.li .tx b{display:block;line-height:1.25}
-.li .tx small{color:var(--mut)}
-.empty{color:var(--mut);padding:14px 4px;font-size:15px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:#e4e4e7;color:#27272a;flex:none;font-size:13px}
+.li .tx{flex:1 1 150px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.li .tx b{display:block;line-height:1.3;font-weight:500}
+.li .tx small{color:var(--mut);font-size:13px}
+.empty{color:var(--mut);padding:16px 2px;font-size:14px}
 table.t{width:100%;border-collapse:collapse}
-.t th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
-.t td{padding:10px 8px;border-bottom:1px solid #ffffff0d;vertical-align:middle}
-.t tr.click{cursor:pointer}.t tr.click:hover td{background:#ffffff06}
+.t th{text-align:left;font-size:12px;color:var(--mut);font-weight:500;padding:10px;border-bottom:1px solid var(--line);background:#fafafa}
+.t td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr.click{cursor:pointer}.t tr.click:hover td{background:#fafafa}
 .t .r{text-align:right}
+.t b{font-weight:500}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
-.hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line);min-height:150px;display:flex;align-items:center;background:#000}
-.hero img{position:absolute;right:0;top:50%;transform:translateY(-50%);height:150%;width:auto;opacity:.9}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09070e 30%,#09070ecc 55%,transparent);z-index:1}
-.hero div{position:relative;z-index:2;padding:22px 26px}
-.hero h1{font-size:clamp(24px,3vw,34px)}
-.hero p{margin:6px 0 0;color:var(--mut)}
-@media(max-width:600px){.hero img{opacity:.35}.hero::before{background:linear-gradient(90deg,#09070e 10%,#09070e99)}}
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.hero img{display:none}
+.hero h1{font-size:clamp(22px,2.4vw,26px)}
+.hero p{margin:4px 0 0;color:var(--mut)}.hero p::first-letter{text-transform:uppercase}
+.li .ac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin-left:auto}
 </style>
-<div class="demob"><b>DEMO</b><span>Datos de ejemplo. Todo lo que hagas se guarda solo en tu navegador. PIN de administrador: <b>1234</b></span><button class="btn sm" data-act="resetDemo">Reiniciar demo</button></div>
+<div class="demob"><b>DEMO</b><span>Datos de ejemplo. Lo que hagas se guarda solo en tu navegador. PIN de administrador: <b>1234</b></span><button class="btn sm" data-act="resetDemo">Reiniciar demo</button></div>
 <main class="main" id="view"><div class="empty">Cargando…</div></main>
 </div>
 </div>
 
 <style>
-.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
 @media(max-width:1100px){.pos{grid-template-columns:minmax(0,1fr)}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:4px;min-height:92px;transition:transform .12s,border-color .12s}
-.tile:hover{border-color:var(--pur);transform:translateY(-2px)}
-.tile b{line-height:1.2}
-.tile small{color:var(--mut);font-size:13px}
-.tile .pr{font-family:'Russo One',system-ui,sans-serif;color:var(--pur2);font-size:18px}
-.tile.plan{background:linear-gradient(160deg,#2a1745,#16101f)}
-.tile:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.tick{position:sticky;top:16px;background:linear-gradient(180deg,#191226,#120d1b);border:1px solid #4a2f72;border-radius:18px;padding:18px;box-shadow:var(--glow)}
-.tick h2{font-size:20px;margin-bottom:12px}
-.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #ffffff1a}
-.ci small{display:block;color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:3px;min-height:96px;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#111113;box-shadow:0 2px 8px -4px #0000002e}
+.tile b{line-height:1.25;font-weight:500}
+.tile small{color:var(--mut);font-size:12px}
+.tile .pr{font-weight:600;font-variant-numeric:tabular-nums;font-size:16px;margin-top:4px}
+.tile.plan{background:#fafafa}
+.tile:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;border-color:var(--line)}
+.tick{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px -10px #00000026}
+.tick h2{font-size:16px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci b{font-weight:500}
+.ci small{display:block;color:var(--mut);font-size:12px}
 .qty{display:flex;align-items:center;gap:2px}
-.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--pan2);cursor:pointer}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
-.tot b{font-family:'Russo One',system-ui,sans-serif;font-weight:400;font-size:30px}
+.qty button{width:30px;height:30px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.qty button:hover{border-color:#a1a1aa}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.tot b{font-weight:600;font-variant-numeric:tabular-nums;font-size:26px;letter-spacing:-.02em}
 .drop{position:relative}
-.dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:#1d1529;border:1px solid var(--line);border-radius:10px;margin-top:4px;max-height:260px;overflow:auto}
-.dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;border-bottom:1px solid #ffffff0d}
-.dd button:hover{background:#a54bff22}
-.selcli{display:flex;align-items:center;gap:10px;background:#0e0b15;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.acc{border-radius:20px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;border:2px solid}
-.acc.act{border-color:var(--ok);background:linear-gradient(135deg,#0f2a1e,#0d0a14)}
-.acc.pronto{border-color:var(--warn);background:linear-gradient(135deg,#2e2210,#0d0a14)}
-.acc.venc,.acc.sin{border-color:var(--bad);background:linear-gradient(135deg,#2e0f17,#0d0a14)}
-.acc .av{width:96px;height:96px;font-size:36px;border-radius:24px}
-.acc .st{font-family:'Russo One',system-ui,sans-serif;font-size:clamp(24px,4vw,36px);line-height:1.05}
+.dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:4px;max-height:260px;overflow:auto;box-shadow:0 12px 30px -12px #00000040}
+.dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.dd button:hover{background:#f4f4f5}
+.selcli{display:flex;align-items:center;gap:10px;background:#fafafa;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.acc{border-radius:var(--r);padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);background:#fff;border-left:6px solid}
+.acc.act{border-left-color:#16a34a}
+.acc.pronto{border-left-color:#d97706}
+.acc.venc,.acc.sin{border-left-color:#dc2626}
+.acc .av{width:80px;height:80px;font-size:26px}
+.acc .st{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.01em}
 .acc.act .st{color:var(--ok)}.acc.pronto .st{color:var(--warn)}.acc.venc .st,.acc.sin .st{color:var(--bad)}
 @media(max-width:560px){.acc{grid-template-columns:minmax(0,1fr);text-align:center}.acc .av{margin:auto}.acc .row{justify-content:center}}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.bar .tr{height:12px;border-radius:6px;background:#ffffff0d;overflow:hidden}
-.bar .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7b2be0,#c78bff)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.bar .tr{height:8px;border-radius:2px;background:#f0f0f2;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:2px;background:#111113}
+.bar b{font-weight:500}
 .cols{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:10px;border-bottom:1px solid var(--line)}
 .cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
-.cols div i{display:block;width:100%;max-width:34px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#c78bff,#6d22c9);min-height:2px}
-.cols div:hover i{filter:brightness(1.3)}
-.cols div span{position:absolute;bottom:100%;font-size:12px;color:var(--mut);white-space:nowrap;display:none;background:#000;padding:2px 6px;border-radius:6px}
+.cols div i{display:block;width:100%;max-width:30px;border-radius:2px 2px 0 0;background:#3f3f46;min-height:2px}
+.cols div:hover i{background:#111113}
+.cols div span{position:absolute;bottom:100%;font-size:12px;color:#fff;white-space:nowrap;display:none;background:#111113;padding:2px 8px;border-radius:4px}
 .cols div:hover span{display:block}
-.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
-.modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.modal{position:fixed;inset:0;z-index:50;background:#0f0f1166;display:none;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
 .modal.on{display:flex}
-.mbox{background:var(--pan);border:1px solid #4a2f72;border-radius:18px;width:min(620px,100%);padding:22px;box-shadow:0 30px 80px -20px #000,var(--glow)}
-.mbox h2{font-size:22px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.x{background:none;border:0;font-size:26px;cursor:pointer;color:var(--mut);width:44px;height:44px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.ticket{background:#f6f3fb;color:#1a1424;border-radius:12px;padding:18px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.mbox{background:#fff;border:1px solid var(--line);border-radius:10px;width:min(620px,100%);padding:24px;box-shadow:0 30px 80px -20px #0000004d}
+.mbox h2{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--mut);width:40px;height:40px;border-radius:6px}
+.x:hover{background:var(--pan2);color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ticket{background:#fafafa;border:1px solid var(--line);color:#18181b;border-radius:6px;padding:20px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
 .ticket hr{border:0;border-top:1px dashed #0004;margin:8px 0}
 .ticket .tr2{display:flex;justify-content:space-between;gap:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1f1630;border:1px solid var(--pur);padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;max-width:90vw;box-shadow:var(--glow)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111113;color:#fff;padding:12px 18px;border-radius:6px;z-index:60;transition:transform .25s;max-width:90vw;box-shadow:0 12px 30px -10px #0006}
 .toast.on{transform:translateX(-50%)}
-.toast.err{border-color:var(--bad)}
+.toast.err{background:#991b1b}
 @media(max-width:820px){.toast{bottom:92px}}
 .note{font-size:13px;color:var(--mut)}
-.sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.sup{background:linear-gradient(165deg,#221636,#14101d 60%);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start;position:relative;overflow:hidden}
-.sup::before{content:"";position:absolute;right:-18px;top:-18px;width:86px;height:110px;border-radius:22px 22px 14px 14px;background:linear-gradient(180deg,#a54bff33,#a54bff08);transform:rotate(12deg)}
-.sup .tag{font-size:12px;font-weight:700;color:var(--pur2);background:#a54bff1f;border-radius:999px;padding:2px 10px;justify-self:start}
-.sup b{font-size:17px;line-height:1.2;position:relative}
-.sup small{color:var(--mut);font-size:14px}
-.sup .pr{font-family:'Russo One',system-ui,sans-serif;font-size:22px;color:#fff}
-.sup .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sup .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.demob{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px clamp(14px,3vw,36px);background:linear-gradient(90deg,#3a1273,#1c0f30);border-bottom:1px solid #a54bff;font-size:14px;color:#e6dcf7}.demob>b{background:#a54bff;color:#fff;border-radius:6px;padding:2px 8px;font-family:'Russo One',system-ui,sans-serif;font-weight:400}.demob span{flex:1 1 260px}
-.warnbox{background:#ffb2381a;border:1px solid #ffb23855;border-radius:12px;padding:10px 14px;color:#ffd998;font-size:14px}
+.sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sup{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.sup .tag{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;justify-self:start}
+.sup b{font-size:15px;line-height:1.3;font-weight:600}
+.sup small{color:var(--mut);font-size:13px}
+.sup .pr{font-weight:600;font-variant-numeric:tabular-nums;font-size:19px}
+.sup .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sup .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.demob{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px clamp(16px,3vw,40px);background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.demob>b{background:#111113;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px}.demob span b{color:var(--ink)}.demob span{flex:1 1 260px}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;color:#92400e;font-size:14px}
 </style>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
@@ -220,11 +229,11 @@ const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFi
 const COLS=['clientes','ventas','asistencias','productos','planes','config'];
 const S={clientes:[],ventas:[],asistencias:[],productos:[],planes:[],config:{id:'main',pin:'1234',nombre:'CIMA Training',msg:'Hola {nombre}, te saludamos de CIMA Training. Tu membresía vence el {fecha}. ¡Te esperamos para renovar!'}};
 let db=null,mode='wait',loaded=new Set(),tab=(location.hash||'#inicio').slice(1),admin=false;
-let supCat='todas',supQ='';
+let supCat='todas',supQ='',insOk=false;
 const SUPCATS=['Proteína','Creatina','Pre-entreno','Aminoácidos','Quemadores','Ganadores de peso','Vitaminas','Barras y snacks','Bebidas','Accesorios'];
 let q='',filtro='todos',accQ='',accSel=null,posQ='',posCliQ='',cart=[],cartCli=null,descuento='',recibido='',metodo='efectivo',per='hoy',cDesde='',cHasta='',invQ='';
 
-const LK='cima-gym-demo-v1';
+const LK='cima-gym-demo-v2';
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LK)||'null');if(d){for(const k of COLS)if(k!=='config'&&Array.isArray(d[k]))S[k]=d[k];if(d.config)S.config={...S.config,...d.config}}}catch(e){}}
 function saveLocal(){try{const o={};for(const k of COLS)o[k]=S[k];localStorage.setItem(LK,JSON.stringify(o))}catch(e){}}
 
@@ -272,7 +281,7 @@ function drawNav(){$('#nav').innerHTML=TABS.map(([k,l,a])=>`<button data-act="ta
 function setSync(){const ok=mode==='cloud';const t=mode==='wait'?'Cargando demo…':'Modo demo';$('#sync').innerHTML='<span class="dot '+(ok?'ok':'')+'"></span>'+t;$('#syncM').textContent=t}
 
 /* ---------- vistas ---------- */
-function rowSocio(c,extra=''){const e=estado(c);return `<div class="li"><div class="av">${esc(ini(c.nombre))}</div><div class="tx"><b>${esc(c.nombre)}</b><small>#${esc(c.numero)} · ${esc(c.planNombre||'Sin plan')} · vence ${fshort(c.vence)}</small></div><span class="pill ${e.k}">${esc(e.t)}</span>${extra}</div>`}
+function rowSocio(c,extra=''){const e=estado(c);return `<div class="li"><div class="av">${esc(ini(c.nombre))}</div><div class="tx"><b>${esc(c.nombre)}</b><small>#${esc(c.numero)} · ${esc(c.planNombre||'Sin plan')} · vence ${fshort(c.vence)}</small></div><div class="ac"><span class="pill ${e.k}">${esc(e.t)}</span>${extra}</div></div>`}
 function waBtn(c){const l=waLink(c,waMsg(c));return l?`<a class="btn sm ghost" href="${esc(l)}" target="_blank" rel="noopener" title="Enviar recordatorio por WhatsApp">WhatsApp</a>`:''}
 
 const V={};
@@ -285,12 +294,12 @@ V.inicio=()=>{
  const asH=S.asistencias.filter(a=>a.fecha===t).sort((a,b)=>(b.ts||0)-(a.ts||0));
  const cum=S.clientes.filter(c=>c.nacimiento&&String(c.nacimiento).slice(5)===t.slice(5));
  const sum=a=>a.reduce((s,v)=>s+(+v.total||0),0);
- return `<div class="hero"><img src="logo.jpg" alt=""><div><h1>${esc(S.config.nombre||'CIMA Training')}</h1><p>${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</p></div></div>
+ return `<div class="hero"><div><h1>${esc(S.config.nombre||'CIMA Training')}</h1><p>${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</p></div></div>
  <div class="kpis">
-  <div class="kpi"><span>Ingresos de hoy</span><b class="num">${money(sum(vH))}</b><i>${vH.length} venta${vH.length===1?'':'s'}</i></div>
-  <div class="kpi"><span>Ingresos del mes</span><b class="num">${money(sum(vM))}</b><i>${vM.length} ventas</i></div>
   <div class="kpi"><span>Socios activos</span><b class="num">${act.length}</b><i>de ${S.clientes.length} registrados</i></div>
-  <div class="kpi"><span>Entradas hoy</span><b class="num">${asH.length}</b><i>${pronto.length} por vencer esta semana</i></div>
+  <div class="kpi"><span>Entradas hoy</span><b class="num">${asH.length}</b><i>registradas en Acceso</i></div>
+  <div class="kpi"><span>Vencen esta semana</span><b class="num">${pronto.length}</b><i>próximos 7 días</i></div>
+  <div class="kpi"><span>Vencidos</span><b class="num">${venc.length}</b><i>últimos 30 días</i></div>
  </div>
  <div class="card" style="margin-bottom:14px"><div class="row"><input class="in xl" id="homeAcc" placeholder="Registrar entrada: número de socio o nombre" style="flex:1 1 300px" value=""><button class="btn pri big" style="width:auto;flex:none" data-act="homeAcc">Buscar</button></div></div>
  <div class="g3">
@@ -303,7 +312,7 @@ V.inicio=()=>{
 
 function accResults(){
  const s=norm(accQ.trim());if(!s)return '';
- const r=S.clientes.filter(c=>String(c.numero)===s||norm(c.nombre).includes(s)||String(c.telefono||'').includes(s)).slice(0,8);
+ const r=buscaCli(accQ).slice(0,8);
  return r.length?'<div class="card" style="margin-top:10px"><div class="list">'+r.map(c=>rowSocio(c,`<button class="btn sm pri" data-act="accSel" data-id="${esc(c.id)}">Elegir</button>`)).join('')+'</div></div>':'<div class="empty">No se encontró ningún socio con “'+esc(accQ)+'”.</div>';
 }
 function accCard(){
@@ -342,15 +351,17 @@ V.socios=()=>{
 
 function catProds(){const s=norm(posQ.trim());const r=S.productos.filter(p=>!s||norm(pName(p)).includes(s)||norm(p.categoria).includes(s)).sort((a,b)=>norm(pName(a))<norm(pName(b))?-1:1);
  return r.map(p=>{const st=+p.stock||0;return `<button class="tile" data-act="addProd" data-id="${esc(p.id)}" ${st<=0?'disabled':''}><b>${esc(pName(p))}</b><small>${esc(p.categoria||'Producto')} · ${st<=0?'Agotado':st+' en stock'}</small><span class="pr num">${money(p.precio)}</span></button>`+(p.sup&&+p.precioScoop>0?`<button class="tile" data-act="addScoop" data-id="${esc(p.id)}" ${scoopsDisp(p)<=0?'disabled':''}><b>Scoop · ${esc(pName(p))}</b><small>${scoopsDisp(p)} scoops disponibles</small><span class="pr num">${money(p.precioScoop)}</span></button>`:'')}).join('')||`<div class="empty">${S.productos.length?'Sin resultados.':'No hay productos. Agrégalos en Inventario.'}</div>`}
-function cliDrop(){const s=norm(posCliQ.trim());if(!s)return '';const r=S.clientes.filter(c=>norm(c.nombre).includes(s)||String(c.numero)===s||String(c.telefono||'').includes(s)).slice(0,7);return '<div class="dd">'+(r.map(c=>`<button data-act="pickCli" data-id="${esc(c.id)}"><b>${esc(c.nombre)}</b> <span class="note">#${esc(c.numero)} · ${esc(estado(c).t)}</span></button>`).join('')||'<button data-act="nuevoSocio">+ Registrar nuevo socio</button>')+'</div>'}
+function buscaCli(q){const s=norm(String(q).trim());if(!s)return[];const dg=s.replace(/\D/g,'');return S.clientes.filter(c=>norm(c.nombre).includes(s)||String(c.numero)===s||(dg.length>=3&&String(c.telefono||'').replace(/\D/g,'').includes(dg))).sort((a,b)=>(String(a.numero)===s?-1:0)-(String(b.numero)===s?-1:0))}
+function cliDrop(){const s=norm(posCliQ.trim());if(!s)return '';const r=buscaCli(posCliQ).slice(0,7);return '<div class="dd">'+(r.map(c=>`<button data-act="pickCli" data-id="${esc(c.id)}"><b>${esc(c.nombre)}</b> <span class="note">#${esc(c.numero)} · ${esc(estado(c).t)}</span></button>`).join('')||'<div class="empty" style="padding:10px 12px">Ningún socio coincide.</div>')+'<button data-act="nuevoSocio" style="color:var(--pur2);font-weight:600">+ Registrar nuevo socio</button></div>'}
 function totals(){const sub=cart.reduce((s,i)=>s+i.precio*i.cant,0);const d=Math.min(sub,Math.max(0,num(descuento)));const total=Math.round((sub-d)*100)/100;const rec=num(recibido);return{sub,d,total,rec,cambio:metodo==='efectivo'&&rec>0?rec-total:0}}
 function ticketBox(){
  const c=cartCli&&find('clientes',cartCli),T=totals();
  const tp=cart.find(i=>i.tipo==='plan'&&i.tiempo);
  let vig='';if(tp&&c){const p=find('planes',tp.refId);if(p){const v=calcVig(c,p);vig=`<div class="note" style="margin-top:6px">Nueva vigencia: <b style="color:var(--ink)">${fdate(v.desde)} → ${fdate(v.hasta)}</b></div>`}}
  return `<h2>Ticket</h2>
- <div class="f"><label>Socio</label>${c?`<div class="selcli"><div class="av" style="width:34px;height:34px;font-size:13px">${esc(ini(c.nombre))}</div><div style="flex:1"><b>${esc(c.nombre)}</b><div class="note">#${esc(c.numero)} · <span class="pill ${estado(c).k}">${esc(estado(c).t)}</span></div></div><button class="x" data-act="unpickCli" aria-label="Quitar socio">×</button></div>`:`<div class="drop"><input class="in" id="posCli" placeholder="Buscar socio (o deja vacío: público general)" value="${esc(posCliQ)}" autocomplete="off"><div id="posCliRes">${cliDrop()}</div></div>`}</div>
+ <div class="f"><label>Socio</label>${c?`<div class="selcli"><div class="av" style="width:34px;height:34px;font-size:13px">${esc(ini(c.nombre))}</div><div style="flex:1"><b>${esc(c.nombre)}</b><div class="note">#${esc(c.numero)} · <span class="pill ${estado(c).k}">${esc(estado(c).t)}</span></div></div><button class="x" data-act="unpickCli" aria-label="Quitar socio">×</button></div>`:`<div class="drop"><input class="in" id="posCli" placeholder="Buscar socio por nombre, número o teléfono" value="${esc(posCliQ)}" autocomplete="off"><div id="posCliRes">${cliDrop()}</div></div>`}</div>
  ${vig}
+ ${cart.some(i=>i.tipo==='plan'&&!i.tiempo)&&!cart.some(i=>i.tipo==='plan'&&i.tiempo)?'<div class="warnbox" style="margin-top:10px">Los cargos únicos no incluyen días de membresía. Agrega también un plan (Mensualidad, Semana…) para que quede renovado.</div>':''}
  <div style="margin:12px 0">${cart.map((i,k)=>`<div class="ci"><div><b>${esc(i.nombre)}</b><small class="num">${money(i.precio)} c/u</small></div>${i.tipo==='plan'?'<span class="note">1</span>':`<div class="qty"><button data-act="qty" data-k="${k}" data-d="-1" aria-label="Menos">−</button><span class="num" style="min-width:24px;text-align:center">${i.cant}</span><button data-act="qty" data-k="${k}" data-d="1" aria-label="Más">+</button></div>`}<div class="num" style="text-align:right;min-width:80px">${money(i.precio*i.cant)}<br><button class="btn sm ghost" style="min-height:28px;padding:0 6px;font-size:12px" data-act="rmItem" data-k="${k}">Quitar</button></div></div>`).join('')||'<div class="empty">Toca una membresía o producto para agregarlo.</div>'}</div>
  <div class="fg" style="grid-template-columns:1fr 1fr"><div class="f"><label>Descuento $</label><input class="in" id="desc" inputmode="decimal" value="${esc(descuento)}" placeholder="0"></div><div class="f"><label>Método</label><select class="in" id="met">${[['efectivo','Efectivo'],['tarjeta','Tarjeta'],['transferencia','Transferencia']].map(([k,l])=>`<option value="${k}" ${metodo===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
  ${metodo==='efectivo'?`<div class="f" style="margin-top:10px"><label>Recibido $</label><input class="in" id="rec" inputmode="decimal" value="${esc(recibido)}" placeholder="${T.total}"></div><div class="note" id="cambio" style="margin-top:4px">${T.rec>0?(T.cambio>=0?'Cambio: <b style="color:var(--ok)">'+money(T.cambio)+'</b>':'<b style="color:var(--bad)">Faltan '+money(-T.cambio)+'</b>'):''}</div>`:''}
@@ -360,7 +371,7 @@ function ticketBox(){
 }
 V.cobrar=()=>{
  const pl=S.planes.slice().sort((a,b)=>(+a.orden||0)-(+b.orden||0)||(+a.precio-+b.precio));
- return `<div class="top"><div><h1>Cobrar</h1><p>Membresías, inscripciones, visitas y productos.</p></div></div>
+ return `<div class="top"><div><h1>Cobrar</h1><p>Mensualidades, visitas y productos.</p></div></div>
  <div class="pos"><div style="display:grid;gap:14px">
   <div class="card"><h2>Membresías y cargos</h2><div class="tiles">${pl.map(p=>`<button class="tile plan" data-act="addPlan" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><small>${esc(planDur(p))}</small><span class="pr num">${money(p.precio)}</span></button>`).join('')||`<div class="empty">No hay planes. <button class="btn sm pri" data-act="seed">Cargar planes sugeridos</button></div>`}</div></div>
   <div class="card"><h2>Productos <small>${S.productos.length}</small></h2><input class="in" id="posQ" placeholder="Buscar producto" value="${esc(posQ)}" style="margin-bottom:12px"><div class="tiles" id="catP">${catProds()}</div></div>
@@ -373,7 +384,7 @@ V.inventario=()=>{
  const low=S.productos.filter(p=>(+p.stock||0)<=(+p.minimo||0));
  const val=S.productos.reduce((s,p)=>s+(+p.stock||0)*(+p.costo||+p.precio||0),0);
  return `<div class="top"><div><h1>Inventario</h1><p>Productos de venta en mostrador y su existencia.</p></div><button class="btn pri" data-act="editProd">+ Nuevo producto</button></div>
- <div class="kpis"><div class="kpi"><span>Productos</span><b class="num">${S.productos.length}</b></div><div class="kpi"><span>Con poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div><div class="kpi"><span>Valor del inventario</span><b class="num">${money(val)}</b><i>a costo (o precio si no hay costo)</i></div></div>
+ <div class="kpis"><div class="kpi"><span>Productos</span><b class="num">${S.productos.length}</b></div><div class="kpi"><span>Con poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div>${admin?`<div class="kpi"><span>Valor del inventario</span><b class="num">${money(val)}</b><i>a costo (o precio si no hay costo)</i></div>`:`<div class="kpi"><span>Piezas en stock</span><b class="num">${S.productos.reduce((a,p)=>a+(+p.stock||0),0)}</b><i>todos los productos</i></div>`}</div>
  <div class="card"><input class="in" id="invQ" placeholder="Buscar producto" value="${esc(invQ)}" style="margin-bottom:12px"><div id="invList">${invTable()}</div></div>`;
 };
 
@@ -392,7 +403,7 @@ V.suplementos=()=>{
  const low=L.filter(p=>(+p.stock||0)<=(+p.minimo||0)),cad=L.filter(p=>cadu(p));
  const cats=SUPCATS.filter(c=>L.some(p=>p.categoria===c)).concat([...new Set(L.map(p=>p.categoria).filter(c=>c&&!SUPCATS.includes(c)))]);
  return `<div class="top"><div><h1>Suplementos</h1><p>Proteínas, creatinas, pre-entrenos y todo lo de nutrición deportiva.</p></div><button class="btn pri" data-act="editSup">+ Nuevo suplemento</button></div>
- <div class="kpis"><div class="kpi"><span>Vendido este mes</span><b class="num">${money(vm)}</b><i>${n} piezas y scoops</i></div><div class="kpi"><span>En catálogo</span><b class="num">${L.length}</b><i>${L.reduce((s,p)=>s+(+p.stock||0),0)} envases en stock</i></div><div class="kpi"><span>Poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div><div class="kpi"><span>Caducan en 60 días</span><b class="num" style="color:${cad.length?'var(--bad)':'inherit'}">${cad.length}</b></div></div>
+ <div class="kpis"><div class="kpi"><span>Vendidos este mes</span><b class="num">${n}</b><i>piezas y scoops</i></div><div class="kpi"><span>En catálogo</span><b class="num">${L.length}</b><i>${L.reduce((s,p)=>s+(+p.stock||0),0)} envases en stock</i></div><div class="kpi"><span>Poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div><div class="kpi"><span>Caducan en 60 días</span><b class="num" style="color:${cad.length?'var(--bad)':'inherit'}">${cad.length}</b></div></div>
  <div class="pos"><div class="card"><div class="row" style="margin-bottom:12px"><input class="in" id="supQ" placeholder="Buscar marca, producto o sabor" value="${esc(supQ)}" style="flex:1 1 240px"></div>
  <div class="chips" style="margin-bottom:14px"><button class="chip ${supCat==='todas'?'on':''}" data-act="supCat" data-c="todas">Todas</button>${cats.map(c=>`<button class="chip ${supCat===c?'on':''}" data-act="supCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="sups" id="supList">${supGrid()}</div></div>
@@ -428,7 +439,7 @@ V.ajustes=()=>{
  <div class="g2">
  <div class="card"><h2>Planes y membresías <button class="btn sm pri" data-act="editPlan">+ Plan</button></h2>
   <div class="scroll"><table class="t stack"><thead><tr><th>Plan</th><th>Duración</th><th class="r">Precio</th><th></th></tr></thead><tbody>${pl.map(p=>`<tr><td><b>${esc(p.nombre)}</b></td><td>${esc(planDur(p))}</td><td class="r num">${money(p.precio)}</td><td class="r"><button class="btn sm ghost" data-act="editPlan" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')||`<tr><td colspan="4" class="empty">Sin planes. <button class="btn sm" data-act="seed">Cargar sugeridos</button></td></tr>`}</tbody></table></div>
-  <p class="note">“Cargo único” sirve para inscripción, reposición de credencial o clases sueltas que no cambian el vencimiento.</p></div>
+  <p class="note">“Cargo único” sirve para cobros que no cambian el vencimiento, como reposición de credencial o una clase suelta.</p></div>
  <div class="card"><h2>Gimnasio</h2><form id="cfgF" class="fg" style="grid-template-columns:1fr">
   <div class="f"><label for="cfN">Nombre</label><input class="in" id="cfN" value="${esc(S.config.nombre)}"></div>
   <div class="f"><label for="cfP">PIN de administrador</label><input class="in" id="cfP" inputmode="numeric" value="${esc(S.config.pin)}"></div>
@@ -471,7 +482,7 @@ function socioForm(c){c=c||{};openM(`<h2>${c.id?'Editar socio':'Nuevo socio'}<bu
  <div class="row" style="grid-column:1/-1;justify-content:flex-end">${c.id&&admin?`<button type="button" class="btn danger" data-act="delSocio" data-id="${esc(c.id)}">Eliminar</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" type="submit">${c.id?'Guardar':'Registrar y cobrar'}</button></div></form>`);
  mSubmit=()=>{const nom=$('#sN').value.trim();if(!nom)return;const n=parseInt($('#sU').value)||nextNum();if(S.clientes.some(x=>+x.numero===n&&x.id!==c.id))return toast('El número '+n+' ya lo tiene otro socio',1);
   const o={...c,id:c.id||uid(),nombre:nom,telefono:$('#sT').value.trim(),email:$('#sE').value.trim(),nacimiento:$('#sB').value,numero:n,emergencia:$('#sX').value.trim(),notas:$('#sO').value.trim(),alta:c.alta||today(),vence:c.id?($('#sV').value||''):(c.vence||'')};
-  put('clientes',o);closeM();if(!c.id){cartCli=o.id;posCliQ='';toast('Socio registrado. Agrega su membresía.');go('cobrar')}else{toast('Socio actualizado');verSocio(o.id)}}}
+  put('clientes',o);closeM();if(!c.id){cartCli=o.id;posCliQ='';toast(cart.length?'Socio registrado y seleccionado. Ya puedes cobrar.':'Socio registrado. Agrega su membresía.');go(tab==='suplementos'?'suplementos':'cobrar')}else{toast('Socio actualizado');verSocio(o.id)}}}
 const nextNum=()=>Math.max(0,...S.clientes.map(c=>+c.numero||0))+1;
 
 function verSocio(id){const c=find('clientes',id);if(!c)return;const e=estado(c);
@@ -538,15 +549,22 @@ function ticketText(v){return [S.config.nombre||'CIMA Training','Folio '+v.folio
 function registrarEntrada(id,force){const c=find('clientes',id);if(!c)return;const t=today();
  const doIt=()=>{put('asistencias',{id:uid(),clienteId:c.id,nombre:c.nombre,fecha:t,hora:nowH(),ts:Date.now(),forzado:!!force});closeM();toast('Entrada registrada: '+c.nombre);accQ='';accSel=null;render()};
  if(S.asistencias.some(a=>a.clienteId===id&&a.fecha===t))ask(esc(c.nombre)+' ya registró entrada hoy. ¿Registrar otra?',doIt,'Registrar otra',0);else doIt()}
-function addPlan(id){const p=find('planes',id);if(!p)return;const tiempo=esTiempo(p);if(tiempo)cart=cart.filter(i=>!(i.tipo==='plan'&&i.tiempo));else if(cart.some(i=>i.refId===id))return toast('Ese cargo ya está en el ticket');cart.push({tipo:'plan',refId:p.id,nombre:p.nombre,precio:+p.precio||0,cant:1,tiempo});render()}
-function addProd(id){const p=find('productos',id);if(!p)return;const it=cart.find(i=>i.refId===id);const st=+p.stock||0;if((it?it.cant:0)+1>st)return toast('Solo hay '+st+' en stock',1);if(it)it.cant++;else cart.push({tipo:'producto',refId:id,nombre:pName(p),precio:+p.precio||0,cant:1,sup:!!p.sup});render()}
+function addPlan(id){const p=find('planes',id);if(!p)return;const tiempo=esTiempo(p);if(tiempo){const old=cart.find(i=>i.tipo==='plan'&&i.tiempo);if(old&&old.refId===id)return toast(p.nombre+' ya está en el ticket');if(old)toast('Se cambió '+old.nombre+' por '+p.nombre);cart=cart.filter(i=>!(i.tipo==='plan'&&i.tiempo))}else if(cart.some(i=>i.refId===id))return toast('Ese cargo ya está en el ticket');cart.push({tipo:'plan',refId:p.id,nombre:p.nombre,precio:+p.precio||0,cant:1,tiempo});render()}
+function envLibres(p){const sc=(cart.find(i=>i.tipo==='scoop'&&i.refId===p.id)||{cant:0}).cant;const po=+p.porciones||0;const need=po?Math.max(0,Math.ceil((sc-(+p.scoopsRest||0))/po)):0;return (+p.stock||0)-need}
+function addProd(id){const p=find('productos',id);if(!p)return;const it=cart.find(i=>i.tipo==='producto'&&i.refId===id);const st=envLibres(p);if((it?it.cant:0)+1>st)return toast(st>0?'Solo hay '+st+' disponibles':'No hay piezas disponibles',1);if(it)it.cant++;else cart.push({tipo:'producto',refId:id,nombre:pName(p),precio:+p.precio||0,cant:1,sup:!!p.sup});render()}
 function addScoop(id){const p=find('productos',id);if(!p)return;const it=cart.find(i=>i.tipo==='scoop'&&i.refId===id);const av=scoopsDisp(p)-(cart.some(i=>i.tipo==='producto'&&i.refId===id)?(cart.find(i=>i.tipo==='producto'&&i.refId===id).cant*(+p.porciones||0)):0);if((it?it.cant:0)+1>av)return toast('No quedan scoops disponibles',1);if(it)it.cant++;else cart.push({tipo:'scoop',refId:id,nombre:'Scoop '+pName(p),precio:+p.precioScoop||0,cant:1,sup:true});render()}
+function needsSocio(i){if(i.tipo!=='plan')return false;const p=find('planes',i.refId);if(!p)return false;if(esTiempo(p))return !(+p.dias===1&&!+p.meses);return /inscrip/i.test(p.nombre)}
+function pickSocio(msg){const q0=posCliQ;openM(`<h2>¿A quién se le cobra?<button class="x" data-act="close">×</button></h2><p class="note" style="margin:-6px 0 14px">${esc(msg)}</p><input class="in" id="pkQ" placeholder="Nombre, número de socio o teléfono" value="${esc(q0)}" autocomplete="off"><div id="pkR" class="list" style="margin:10px 0 14px;max-height:340px;overflow:auto"></div><button class="btn pri" style="width:100%" data-act="nuevoSocio">+ Registrar nuevo socio</button>`);pkDraw()}
+function pkDraw(){const el=$('#pkR');if(!el)return;const q=$('#pkQ').value;const r=q.trim()?buscaCli(q).slice(0,8):S.clientes.slice().sort((a,b)=>(+b.numero||0)-(+a.numero||0)).slice(0,6);el.innerHTML=r.map(c=>rowSocio(c,`<button class="btn sm pri" data-act="pickCli" data-id="${esc(c.id)}">Elegir</button>`)).join('')||'<div class="empty">Ningún socio coincide. Regístralo con el botón de abajo.</div>'}
 function cobrar(){
  if(!cart.length)return;const cli=cartCli&&find('clientes',cartCli),T=totals();
- for(const i of cart){if(i.tipo==='plan'&&i.tiempo&&!cli){const p=find('planes',i.refId);if(p&&!(+p.dias===1&&!+p.meses))return toast('Selecciona al socio para cobrar “'+i.nombre+'”',1)}
+ if(!cli&&posCliQ.trim())return pickSocio('Escribiste “'+posCliQ.trim()+'” pero no elegiste al socio de la lista.');
+ for(const i of cart){if(needsSocio(i)&&!cli)return pickSocio('“'+i.nombre+'” necesita un socio para registrar su vigencia.');
   if(i.tipo==='producto'){const p=find('productos',i.refId);if(!p||(+p.stock||0)<i.cant)return toast('Stock insuficiente de '+i.nombre,1)}
   if(i.tipo==='scoop'){const p=find('productos',i.refId);const env=(cart.find(x=>x.tipo==='producto'&&x.refId===i.refId)||{cant:0}).cant;if(!p||scoopsDisp(p)-env*(+p.porciones||0)<i.cant)return toast('No alcanzan los scoops de '+i.nombre,1)}}
  if(metodo==='efectivo'&&T.rec>0&&T.rec<T.total)return toast('El efectivo recibido no alcanza',1);
+ if(!insOk&&cli&&cart.some(i=>i.tipo==='plan'&&!i.tiempo)&&!cart.some(i=>i.tipo==='plan'&&i.tiempo)){const tp=S.planes.filter(esTiempo).sort((a,b)=>(+a.orden||0)-(+b.orden||0)||(+a.precio-+b.precio));return openM(`<h2>¿Sin mensualidad?<button class="x" data-act="close">×</button></h2><p style="margin:0 0 6px">Este cargo no incluye días de membresía, así que <b>${esc(cli.nombre)}</b> seguirá ${esc(estado(cli).k==='sin'?'sin membresía':estado(cli).k==='venc'?'vencido':'con su misma fecha de vencimiento')}.</p><p class="note" style="margin:0 0 14px">Elige el plan que también va a pagar:</p><div class="tiles" style="margin-bottom:16px">${tp.map(p=>`<button class="tile plan" data-act="insAdd" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><small>${esc(planDur(p))}</small><span class="pr num">${money(p.precio)}</span></button>`).join('')}</div><button class="btn" style="width:100%" data-act="insOnly">Cobrar sin plan</button>`)}
+ insOk=false;
  const items=cart.map(i=>{const o={tipo:i.tipo,refId:i.refId,nombre:i.nombre,precio:i.precio,cant:i.cant};if(i.sup)o.sup=true;if(i.tipo==='plan'&&i.tiempo&&cli){const p=find('planes',i.refId);const v=calcVig(cli,p);o.desde=v.desde;o.hasta=v.hasta;o.prevVence=cli.vence||'';o.prevPlan=cli.planNombre||''}return o});
  const tp=items.find(x=>x.hasta);if(cli&&tp)put('clientes',{...cli,vence:tp.hasta,planId:tp.refId,planNombre:tp.nombre},1);
  for(const i of items)if(i.tipo==='producto'){const p=find('productos',i.refId);put('productos',{...p,stock:(+p.stock||0)-i.cant},1)}
@@ -557,7 +575,7 @@ function cobrar(){
 function cancelar(id){const v=find('ventas',id);if(!v)return;const go2=()=>{for(const i of v.items){if(i.hasta&&v.clienteId){const c=find('clientes',v.clienteId);if(c&&c.vence===i.hasta)put('clientes',{...c,vence:i.prevVence||'',planNombre:i.prevPlan||c.planNombre},1)}if(i.tipo==='producto'){const p=find('productos',i.refId);if(p)put('productos',{...p,stock:(+p.stock||0)+i.cant},1)}
  if(i.tipo==='scoop'){const p=find('productos',i.refId);if(p){let r=(+p.scoopsRest||0)+i.cant,st=+p.stock||0;const po=+p.porciones||0;let o=+i.opened||0;while(o>0&&po&&r>=po){r-=po;st++;o--}put('productos',{...p,stock:st,scoopsRest:r},1)}}}put('ventas',{...v,cancelada:true,canceladaTs:Date.now()});closeM();toast('Venta '+v.folio+' cancelada')};
  if(!admin)return askPin(()=>cancelar(id));ask('Se cancelará el folio '+esc(v.folio)+' por '+money(v.total)+'. Se regresa el stock y, si fue membresía, el vencimiento anterior del socio.',go2,'Cancelar venta')}
-function seed(){if(S.planes.length)return;[['Inscripción',300,0,0,1],['Visita',60,1,0,2],['Semana',200,7,0,3],['Mensualidad',500,0,1,4],['Trimestre',1350,0,3,5],['Anual',4800,0,12,6]].forEach(([n,p,d,m,o])=>put('planes',{id:uid(),nombre:n,precio:p,dias:d,meses:m,orden:o},1));render();toast('Planes cargados. Ajusta los precios en Ajustes.')}
+function seed(){if(S.planes.length)return;[['Visita',60,1,0,2],['Semana',200,7,0,3],['Mensualidad',500,0,1,4],['Trimestre',1350,0,3,5],['Anual',4800,0,12,6]].forEach(([n,p,d,m,o])=>put('planes',{id:uid(),nombre:n,precio:p,dias:d,meses:m,orden:o},1));render();toast('Planes cargados. Ajusta los precios en Ajustes.')}
 
 const ACT={
  tab:d=>go(d.t),close:()=>closeM(),yes:()=>{const f=mSubmit;f&&f()},
@@ -569,9 +587,9 @@ const ACT={
  nuevoSocio:()=>socioForm(),verSocio:d=>verSocio(d.id),editSocio:d=>socioForm(find('clientes',d.id)),
  delSocio:d=>{const c=find('clientes',d.id);ask('Se eliminará a '+esc(c.nombre)+'. Sus ventas se conservan en finanzas.',()=>{del('clientes',d.id);closeM();toast('Socio eliminado')},'Eliminar')},
  filtro:d=>{filtro=d.f;render()},
- addPlan:d=>addPlan(d.id),addProd:d=>addProd(d.id),addScoop:d=>addScoop(d.id),supCat:d=>{supCat=d.c;render()},editSup:d=>supForm(d.id&&find('productos',d.id)),pickCli:d=>{cartCli=d.id;posCliQ='';render()},unpickCli:()=>{cartCli=null;render()},
- qty:d=>{const i=cart[+d.k];if(!i)return;if(+d.d>0&&i.tipo==='scoop'){const p=find('productos',i.refId);const env=(cart.find(x=>x.tipo==='producto'&&x.refId===i.refId)||{cant:0}).cant;if(p&&i.cant+1>scoopsDisp(p)-env*(+p.porciones||0))return toast('No quedan más scoops',1);i.cant++;return render()}if(+d.d>0){const p=find('productos',i.refId);if(p&&i.cant+1>(+p.stock||0))return toast('Solo hay '+p.stock+' en stock',1)}i.cant+=+d.d;if(i.cant<=0)cart.splice(+d.k,1);render()},
- rmItem:d=>{cart.splice(+d.k,1);render()},vaciar:()=>{cart=[];cartCli=null;descuento='';recibido='';render()},cobrar:()=>cobrar(),
+ addPlan:d=>addPlan(d.id),addProd:d=>addProd(d.id),addScoop:d=>addScoop(d.id),supCat:d=>{supCat=d.c;render()},editSup:d=>supForm(d.id&&find('productos',d.id)),pickCli:d=>{cartCli=d.id;posCliQ='';if($('#modal').classList.contains('on')){closeM();const c=find('clientes',d.id);toast('Socio: '+(c?c.nombre:''))}render()},unpickCli:()=>{cartCli=null;render()},
+ qty:d=>{const i=cart[+d.k];if(!i)return;if(+d.d>0&&i.tipo==='scoop'){const p=find('productos',i.refId);const env=(cart.find(x=>x.tipo==='producto'&&x.refId===i.refId)||{cant:0}).cant;if(p&&i.cant+1>scoopsDisp(p)-env*(+p.porciones||0))return toast('No quedan más scoops',1);i.cant++;return render()}if(+d.d>0){const p=find('productos',i.refId);if(p&&i.cant+1>envLibres(p))return toast('Solo hay '+envLibres(p)+' disponibles',1)}i.cant+=+d.d;if(i.cant<=0)cart.splice(+d.k,1);render()},
+ rmItem:d=>{cart.splice(+d.k,1);render()},vaciar:()=>{cart=[];cartCli=null;descuento='';recibido='';render()},cobrar:()=>cobrar(),insAdd:d=>{closeM();addPlan(d.id);toast('Plan agregado. Revisa el ticket y cobra.')},insOnly:()=>{closeM();insOk=true;cobrar();insOk=false},
  verTicket:d=>showTicket(find('ventas',d.id)),copyTicket:d=>copy(ticketText(find('ventas',d.id)),'Ticket copiado'),cancelar:d=>cancelar(d.id),
  editProd:d=>{const p=d.id&&find('productos',d.id);p&&p.sup?supForm(p):prodForm(p)},delProd:d=>ask('¿Eliminar este producto?',()=>{del('productos',d.id);closeM()},'Eliminar'),
  entradaStock:d=>{const p=find('productos',d.id);openM(`<h2>Entrada de mercancía<button class="x" data-act="close">×</button></h2><form id="stF" class="f"><label for="stN">¿Cuántas piezas de ${esc(pName(p))} llegaron?</label><input class="in xl" id="stN" inputmode="numeric"><span class="note">Stock actual: ${+p.stock||0}</span><button class="btn pri big" type="submit">Sumar al stock</button></form>`);mSubmit=()=>{const n=parseInt($('#stN').value)||0;if(!n)return;const cur=find('productos',d.id);put('productos',{...cur,stock:(+cur.stock||0)+n});closeM();toast('Stock actualizado')}},
@@ -592,11 +610,13 @@ document.addEventListener('input',e=>{const t=e.target,v=t.value;switch(t.id){
  case'posCli':posCliQ=v;$('#posCliRes').innerHTML=cliDrop();break;
  case'invQ':invQ=v;$('#invList').innerHTML=invTable();break;
  case'supQ':supQ=v;$('#supList').innerHTML=supGrid();break;
+ case'pkQ':pkDraw();break;
  case'desc':descuento=v;refreshTot();break;case'rec':recibido=v;refreshTot();break;}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='met'){metodo=t.value;render()}if(t.id==='cD'){cDesde=t.value;render()}if(t.id==='cH'){cHasta=t.value;render()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
  if(t.id==='acc'){e.preventDefault();const s=accQ.trim();const m=S.clientes.find(c=>String(c.numero)===s)||S.clientes.find(c=>norm(c.nombre).includes(norm(s))||String(c.telefono||'').includes(s));if(m&&s){if(accSel===m.id){const e2=estado(m);if(e2.k==='act'||e2.k==='pronto')registrarEntrada(m.id)}else{accSel=m.id;$('#accRes').innerHTML='';$('#accCard').innerHTML=accCard()}}}
- if(t.id==='homeAcc'){e.preventDefault();ACT.homeAcc()}});
+ if(t.id==='homeAcc'){e.preventDefault();ACT.homeAcc()}
+ if(t.id==='posCli'||t.id==='pkQ'){e.preventDefault();const r=buscaCli(t.value);if(r.length){ACT.pickCli({id:r[0].id})}else toast('Ningún socio coincide',1)}});
 function refreshTot(){const T=totals();const b=$('#totBox');if(!b)return;const tmp=document.createElement('div');tmp.innerHTML=ticketBox();$('#totBox').innerHTML=tmp.querySelector('#totBox').innerHTML;const c=$('#cambio'),c2=tmp.querySelector('#cambio');if(c&&c2)c.innerHTML=c2.innerHTML;const btn=document.querySelector('[data-act="cobrar"]');if(btn)btn.textContent='Cobrar '+money(T.total)}
 window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&V[t])go(t)});
 
@@ -610,7 +630,6 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(rnd() * a.length)];
   const planes = [
-    { id: 'p1', nombre: 'Inscripción', precio: 300, dias: 0, meses: 0, orden: 1 },
     { id: 'p2', nombre: 'Visita', precio: 60, dias: 1, meses: 0, orden: 2 },
     { id: 'p3', nombre: 'Semana', precio: 200, dias: 7, meses: 0, orden: 3 },
     { id: 'p4', nombre: 'Mensualidad', precio: 500, dias: 0, meses: 1, orden: 4 },
@@ -663,7 +682,7 @@ function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para l
     }
   }
   const config = { id: 'main', pin: '1234', nombre: 'CIMA Training', msg: 'Hola {nombre}, te saludamos de CIMA Training. Tu membresía vence el {fecha}. ¡Te esperamos para renovar!' };
-  localStorage.setItem('cima-gym-demo-v1', JSON.stringify({ clientes, ventas, asistencias, productos, planes, config }));
+  localStorage.setItem('cima-gym-demo-v2', JSON.stringify({ clientes, ventas, asistencias, productos, planes, config }));
 })();
 }}catch(e){}}
 async function connect(){seedDemo();mode='local';loadLocal();render();return;
